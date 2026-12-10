@@ -1,0 +1,67 @@
+﻿
+# crypto-h533: part 2 "PKA and SAES" | NUCLEO-H533RE | HCLK=250 MHz | GCC 14.3.1 20250623
+# Test vectors (KAT) - software, X-CUBE-CRYPTOLIB:
+  [OK]   SW AES-128-GCM encrypt              GCM TC4
+  [OK]   SW ECDSA P-256 verify (LOWMEM)      RFC 6979 A.2.5
+  [OK]   SW ECDSA P-256 verify (HIGHMEM)     RFC 6979 A.2.5
+  [OK]   SW ECDH P-256 shared secret         NIST CAVS CDH #0
+#   cmox_ecdh P-256 output length: 64 B
+  [OK]   SW ECDH rejects a point off the curve
+# Test vectors (KAT) - PKA via HAL:
+  [OK]   PKA P-256 public key d*G            RFC 6979 A.2.5
+  [OK]   PKA ECDSA P-256 signature (fixed k) RFC 6979 A.2.5
+  [OK]   PKA ECDSA P-256 verify              RFC 6979 A.2.5
+  [OK]   PKA ECDSA P-256 rejects a modified signature
+  [OK]   PKA ECDSA P-256 accepts OpenSSL signature (part 1 vector)
+  [OK]   PKA ECDH P-256 shared secret        NIST CAVS CDH #0
+  [OK]   PKA ECDH rejects a point off the curve
+  [OK]   PKA signature verified by X-CUBE-CRYPTOLIB (random key)
+  [OK]   X-CUBE-CRYPTOLIB signature verified by PKA (random key)
+  [OK]   ECDH: PKA and X-CUBE-CRYPTOLIB give the same secret
+# Test vectors (KAT) - AES / SAES via HAL:
+  [OK]   AES  AES-128-GCM encrypt            GCM TC4
+  [OK]   SAES AES-128-GCM encrypt            GCM TC4
+  [OK]   SAES AES-128-GCM decrypt            GCM TC4
+  [OK]   SAES AES-128-GCM rejects a flipped bit
+  [OK]   SAES-GCM with DHUK: encrypt + decrypt round trip
+#   DHUK-GCM ciphertext (first 16 B, same after every reset, different on every chip): 81d113c53d78fbb29afc6129e999ba03
+  [OK]   SAES-GCM with DHUK rejects a flipped bit
+  [OK]   SAES wraps the FIPS 197 key with DHUK
+#   wrapped key blob: 783db661645c801b4422a2354045b3bf
+  [OK]   SAES unwrap + AES-128 ECB          FIPS 197 C.1
+  [OK]   Modified blob gives a different (useless) key
+  [OK]   Shared key: AES-GCM on AES, key from SAES  GCM TC4
+  [OK]   Shared key: second operation, key still in AES     GCM TC4
+# KAT: all OK
+H,alg,impl,op,n,min_cyc,median_cyc,max_cyc,median_us,stack_bytes,fail
+R,AES-128-GCM,SW,enc_16B,50,15965,15965,15991,63.86,2884,0
+R,AES-128-GCM,SW,enc_64B,50,23841,23841,23860,95.36,2884,0
+R,AES-128-GCM,SW,enc_1KB,50,179690,179716,179716,718.86,2884,0
+R,ECDSA-P256,SW-LOWMEM,keypair,20,1625966,1626197,1626455,6504.78,688,0
+R,ECDSA-P256,SW-LOWMEM,sign,20,1912697,1912922,1913135,7651.68,688,0
+R,ECDSA-P256,SW-LOWMEM,verify,20,4767562,4767562,4767598,19070.24,640,0
+R,ECDH-P256,SW-LOWMEM,shared,20,4523479,4523479,4523513,18093.91,632,0
+R,ECDSA-P256,SW-HIGHMEM,keypair,20,1607849,1608091,1608424,6432.36,688,0
+R,ECDSA-P256,SW-HIGHMEM,sign,20,1867267,1867623,1867924,7470.49,688,0
+R,ECDSA-P256,SW-HIGHMEM,verify,20,4233558,4233558,4233612,16934.23,592,0
+R,ECDH-P256,SW-HIGHMEM,shared,20,3600914,3600914,3600949,14403.65,624,0
+R,X25519,SW,keypair,20,3267448,3267448,3267459,13069.79,504,0
+R,X25519,SW,shared,20,3265075,3265076,3265076,13060.30,504,0
+R,ECDSA-P256,PKA,keypair,50,3088625,3089185,3089705,12356.74,224,0
+R,ECDSA-P256,PKA,sign,50,2749244,2749824,2750344,10999.29,248,0
+R,ECDSA-P256,PKA,verify,50,2994076,2994076,2994102,11976.30,216,0
+R,ECDH-P256,PKA,shared,50,3093011,3093731,3094151,12374.92,288,0
+R,ECDH-P256,PKA,point_check,50,7460,7460,7460,29.84,100,0
+R,ECDH-P256,PKA,scalar_mul,50,3085517,3086297,3086777,12345.18,264,0
+R,AES-128-GCM,AES,enc_16B,50,1507,1507,1507,6.02,248,0
+R,AES-128-GCM,AES,enc_64B,50,2455,2455,2455,9.82,248,0
+R,AES-128-GCM,AES,enc_1KB,50,21415,21415,21415,85.66,248,0
+R,AES-128-GCM,SAES,enc_16B,50,3073,3073,3095,12.29,248,0
+R,AES-128-GCM,SAES,enc_64B,50,5450,5473,5495,21.89,248,0
+R,AES-128-GCM,SAES,enc_1KB,50,53509,53597,53707,214.38,320,0
+R,AES-128-GCM,SAES-DHUK,enc_64B,50,5366,5389,5433,21.55,248,0
+R,AES-128-GCM,SAES-DHUK,enc_1KB,50,53422,53510,53620,214.04,248,0
+R,KEY,SAES,unwrap_128,50,1292,1292,1292,5.16,104,0
+R,KEY,SAES->AES,share_128,50,1392,1392,1392,5.56,112,0
+R,AES-128-GCM,AES-shared,enc_1KB,50,21343,21344,21344,85.37,248,0
+# DONE

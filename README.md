@@ -11,6 +11,7 @@ talking over a fully secured channel.
 | # | Part | Folder | What's inside |
 |---|---|---|---|
 | 1 | [Crypto building blocks on an MCU](https://msalamon.pl/kryptografia-w-mikrokontrolerze-stm32h5/) | [`01-basics`](01-basics) | SHA-256, HMAC, AES-GCM, ChaCha20-Poly1305, HKDF, X25519, ECDSA - in software (X-CUBE-CRYPTOLIB) and in hardware (AES, HASH, RNG via the HAL) |
+| 2 | PKA and SAES (coming soon) | [`02-pka-saes`](02-pka-saes) | ECDSA and ECDH P-256 on the PKA, AES-GCM on SAES, hardware unique key (DHUK), wrapped and shared keys - compared with software |
 
 New parts are added every week.
 
@@ -24,7 +25,7 @@ New parts are added every week.
 ## Build and run (Git Bash on Windows)
 ```bash
 export CMOX_DIR=/c/path/to/STM32CubeExpansion_Crypto_V5.0.0/Middlewares/ST/STM32_Cryptographic
-common/tools/build.sh 01-basics
+common/tools/build.sh 01-basics      # or 02-pka-saes ...
 common/tools/flash.sh 01-basics          # several ST-LINKs connected: SN=<serial> common/tools/flash.sh ...
 ```
 The board prints results on the ST-LINK virtual COM port (115200 8N1). To save them to a file:
