@@ -10,7 +10,7 @@ talking over a fully secured channel.
 
 | # | Part | Folder | What's inside |
 |---|---|---|---|
-| 1 | Crypto building blocks on an MCU | [`01-basics`](01-basics) | SHA-256, HMAC, AES-GCM, ChaCha20-Poly1305, HKDF, X25519, ECDSA - in software (X-CUBE-CRYPTOLIB) and in hardware (AES, HASH, RNG via the HAL) |
+| 1 | [Crypto building blocks on an MCU](https://msalamon.pl/kryptografia-w-mikrokontrolerze-stm32h5/) | [`01-basics`](01-basics) | SHA-256, HMAC, AES-GCM, ChaCha20-Poly1305, HKDF, X25519, ECDSA - in software (X-CUBE-CRYPTOLIB) and in hardware (AES, HASH, RNG via the HAL) |
 
 New parts are added every week.
 

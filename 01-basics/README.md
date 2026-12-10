@@ -1,6 +1,6 @@
 # 01 - basics: four crypto building blocks on STM32H533
 
-Blog post (Polish): [link after publication]
+Blog post (Polish): [Kryptografia w mikrokontrolerze bez tajemnic: 4 klocki, które musisz znać](https://msalamon.pl/kryptografia-w-mikrokontrolerze-stm32h5/)
 
 - **software** (X-CUBE-CRYPTOLIB v5.0.0): SHA-256, HMAC-SHA256, AES-128-GCM, ChaCha20-Poly1305, HKDF-SHA256,
   X25519, ECDSA P-256 - `App/crypto_sw.c`
