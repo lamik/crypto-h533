@@ -20,6 +20,9 @@ int ct_compare(const uint8_t *a, const uint8_t *b, size_t len);
 /* Text output on the ST-LINK virtual COM port (app.c) */
 void out(const char *s);
 void out_hex(const uint8_t *p, size_t n);
+void out_u32(uint32_t v);
+void out_us(uint32_t cycles, uint32_t hz);
+void sort_u32(uint32_t *a, uint32_t n);
 
 /* Software reference: X-CUBE-CRYPTOLIB (crypto_sw.c) */
 int sw_init(void);
@@ -27,11 +30,12 @@ void sw_kat(report_fn report);
 extern const op_t sw_ops[];
 extern const uint32_t sw_ops_count;
 
-/* PKA: ECDSA and ECDH on P-256 through the HAL (crypto_pka.c) */
+/* PKA: ECDSA/ECDH on P-256 and P-384, RSA-2048/3072 through the HAL (crypto_pka.c) */
 int pka_init(void);
 void pka_kat(report_fn report);
 extern const op_t pka_ops[];
 extern const uint32_t pka_ops_count;
+void pka_it_report(uint32_t hz);   /* interrupt mode: CPU time used while the PKA computes */
 
 /* AES and SAES: AES-GCM, hardware key DHUK, wrapped and shared keys (crypto_saes.c) */
 int saes_init(void);
@@ -39,10 +43,10 @@ void saes_kat(report_fn report);
 extern const op_t saes_ops[];
 extern const uint32_t saes_ops_count;
 
-/* Software P-256 helpers, used to cross-check the PKA (crypto_sw.c). Return 0 on success / valid signature. */
-int sw_ecdsa_verify_p256(const uint8_t pub_xy[64], const uint8_t hash[32], const uint8_t sig_rs[64]);
-int sw_ecdsa_sign_p256(const uint8_t priv[32], const uint8_t hash[32], uint8_t sig_rs[64]);
-int sw_ecdh_p256(const uint8_t priv[32], const uint8_t peer_xy[64], uint8_t secret[64], size_t *secret_len);
+/* Software helpers (X-CUBE-CRYPTOLIB) to cross-check the PKA; bits = 256 or 384. Return 0 on success / valid. */
+int sw_ecdsa_verify(int bits, const uint8_t *pub_xy, const uint8_t *hash, const uint8_t *sig_rs);
+int sw_ecdsa_sign(int bits, const uint8_t *priv, const uint8_t *hash, uint8_t *sig_rs);
+int sw_ecdh(int bits, const uint8_t *priv, const uint8_t *peer_xy, uint8_t *secret, size_t *secret_len);
 
 void app_run(void);
 #endif

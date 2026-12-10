@@ -15,7 +15,7 @@ extern uint32_t _sstack;   /* bottom of the stack from the CubeMX linker script 
 
 /* ------------------------------------------------------------------ output to VCP */
 void out(const char *s) { HAL_UART_Transmit(&huart2, (const uint8_t *)s, (uint16_t)strlen(s), HAL_MAX_DELAY); }
-static void out_u32(uint32_t v)
+void out_u32(uint32_t v)
 {
   char b[11]; int i = 10; b[i] = 0;
   do { b[--i] = (char)('0' + v % 10U); v /= 10U; } while (v);
@@ -28,7 +28,7 @@ void out_hex(const uint8_t *p, size_t n)
   for (size_t i = 0; i < n; i++) { b[0] = h[p[i] >> 4]; b[1] = h[p[i] & 15]; out(b); }
 }
 /* time in microseconds with 2 decimal places (cycles / HCLK) */
-static void out_us(uint32_t cyc, uint32_t hz)
+void out_us(uint32_t cyc, uint32_t hz)
 {
   uint32_t per_us = hz / 1000000U;
   uint32_t x100 = (uint32_t)(((uint64_t)cyc * 100U) / per_us);
@@ -107,7 +107,7 @@ static __attribute__((noinline)) uint32_t stack_usage(op_fn f, int *fail)
   return sp - (uint32_t)p;
 }
 
-static void sort_u32(uint32_t *a, uint32_t n)
+void sort_u32(uint32_t *a, uint32_t n)
 {
   for (uint32_t i = 1; i < n; i++) { uint32_t v = a[i], j = i; while (j && a[j - 1] > v) { a[j] = a[j - 1]; j--; } a[j] = v; }
 }
@@ -153,5 +153,6 @@ void app_run(void)
   for (uint32_t i = 0; i < sw_ops_count; i++) run(&sw_ops[i], hz);
   for (uint32_t i = 0; i < pka_ops_count; i++) run(&pka_ops[i], hz);
   for (uint32_t i = 0; i < saes_ops_count; i++) run(&saes_ops[i], hz);
+  pka_it_report(hz);
   out("# DONE\r\n");
 }
