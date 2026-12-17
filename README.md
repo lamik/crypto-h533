@@ -11,7 +11,7 @@ talking over a fully secured channel.
 | # | Part | Folder | What's inside |
 |---|---|---|---|
 | 1 | [Crypto building blocks on an MCU](https://msalamon.pl/kryptografia-w-mikrokontrolerze-stm32h5/) | [`01-basics`](01-basics) | SHA-256, HMAC, AES-GCM, ChaCha20-Poly1305, HKDF, X25519, ECDSA - in software (X-CUBE-CRYPTOLIB) and in hardware (AES, HASH, RNG via the HAL) |
-| 2 | PKA and SAES (coming soon) | [`02-pka-saes`](02-pka-saes) | ECDSA and ECDH P-256 on the PKA, AES-GCM on SAES, hardware unique key (DHUK), wrapped and shared keys - compared with software |
+| 2 | [PKA and SAES: when hardware crypto pays off](https://msalamon.pl/pka-saes-stm32h5-sprzetowa-kryptografia/) | [`02-pka-saes`](02-pka-saes) | ECDSA and ECDH P-256 on the PKA, AES-GCM on SAES, hardware unique key (DHUK), wrapped and shared keys - compared with software |
 
 New parts are added every week.
 

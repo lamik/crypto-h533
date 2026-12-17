@@ -1,6 +1,6 @@
 # 02 - PKA and SAES: the hardware crypto of STM32H533
 
-Blog post (Polish): coming soon.
+Blog post (Polish): [PKA i SAES w STM32H5: kiedy sprzętowa kryptografia się opłaca](https://msalamon.pl/pka-saes-stm32h5-sprzetowa-kryptografia/)
 
 - **PKA** (public key accelerator) via the HAL - `App/crypto_pka.c`:
   - ECDSA key pair, signature and verification, ECDH with a point-on-curve check of the peer key - P-256 and P-384,
